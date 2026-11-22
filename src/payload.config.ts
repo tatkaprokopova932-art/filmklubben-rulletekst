@@ -9,6 +9,8 @@ import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Articles } from './collections/Articles'
 import { Reviews } from './collections/Reviews'
+import { FilmNights } from './collections/FilmNights'
+import { Registrations } from './collections/Registrations'
 
 
 const filename = fileURLToPath(import.meta.url)
@@ -21,17 +23,20 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Articles, Reviews],
+  collections: [Users, Media, Articles, Reviews, FilmNights, Registrations],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
+
   db: sqliteAdapter({
     client: {
       url: process.env.DATABASE_URL || '',
     },
+    push: true,
   }),
+
   sharp,
   plugins: [],
 })

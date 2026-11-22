@@ -55,3 +55,14 @@ node_modules/
 .db
 .db.backup
 .db.backup-before-fix
+.db.backup*
+
+
+# Additional local database files
+.db-test
+.db-before-auto-push
+
+
+# Old SQLite migration experiments
+/migration-archive/
+/database-schema-before-registrations.sql
