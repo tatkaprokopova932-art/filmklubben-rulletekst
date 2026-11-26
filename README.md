@@ -1,67 +1,43 @@
-# Payload Blank Template
+# Payload CMS + Docker starterprosjekt (versjon 1.1.0)
 
-This template comes configured with the bare minimum to get started on anything you need.
+Dette repositoryet inneholder en tilpasset variant av Payload sin starter-template, der vi bruker Docker til å lage en PostgreSQL-database i en container. Dette gjør at det er raskt og enkelt å komme i gang med prosjektet. I tillegg kan Docker brukes til å lage produksjonsklare containere, slik at når du skal ut i produksjon med det du har laget, er det enkelt å komme i gang.
 
-## Quick start
+Du må ha Docker Desktop, eventuelt Docker Engine om du kjører Linux, installert på din maskin for å bygge og kjøre dette prosjektet. Du må fylle ut alle miljøvariablene nevnt i `.env.example` for at dette skal fungere; for kjøring lokalt på din egen maskin kan du lage en fil kalt `.env`, mens for produksjonssetting bør du bruke hostingplattformens foretrukne måte å legge inn miljøvariabler. 
 
-This template can be deployed directly from our Cloud hosting and it will setup MongoDB and cloud S3 object storage for media.
 
-## Quick Start - local setup
+## Instruksjoner
 
-To spin up this template locally, follow these steps:
+### Starte et prosjekt basert på denne starteren
 
-### Clone
+**Du skal ikke bruke `git clone` for å laste ned denne starteren!** For å ta utgangspunkt i dette prosjektet når du lager et nytt Payload CMS-prosjekt, gjør følgende:
 
-After you click the `Deploy` button above, you'll want to have standalone copy of this repo on your machine. If you've already cloned this repo, skip to [Development](#development).
++ Åpne terminalen din og lag deg en mappe der du ønsker at prosjektet skal ligge. F.eks: `mkdir mitt-payload-prosjekt`
++ Naviger deg inn i mappen. F.eks: `cd mitt-payload-prosjekt`
++ Kjør følgende kommando for å kopiere filene fra starteren inn i ditt eget prosjekt: `npx degit gloer/new-payload-starter`
++ Sjekk at filene nå ligger i mappen du laget. F.eks: `ls -la`
++ Herfra kan du starte et git-repository med `git init` og sjekke det inn på GitHub på vanlig måte.
 
-### Development
+### Jobbe med prosjektet lokalt
 
-1. First [clone the repo](#clone) if you have not done so already
-2. `cd my-project && cp .env.example .env` to copy the example environment variables. You'll need to add the `MONGODB_URL` from your Cloud project to your `.env` if you want to use S3 storage and the MongoDB database that was created for you.
+Når du skal jobbe med prosjektet på din egen maskin, skal du bruke Docker til å starte databasecontaineren, og Node.js + npm til å starte Payload CMS-applikasjonen.
 
-3. `pnpm install && pnpm dev` to install dependencies and start the dev server
-4. open `http://localhost:3000` to open the app in your browser
++ Før du begynner må du ha laget en `.env`-fil og installert avhengigheter med `npm install`.
++ Naviger deg til prosjektmappa i terminalen din.
++ Kjør kommandoen `docker compose up -d` for å starte databasecontaineren. Denne lages automatisk hvis den ikke finnes fra før. For å stoppe databasecontaineren, kjør `docker compose down`.
++ Når databasecontaineren har startet, kan du kjøre `npm run dev` for å starte Payload CMS sin utviklingsserver. Når denne kjører, kan du starte å jobbe med koding og utvikling som du vanligvis gjør i et Next.js-prosjekt.
 
-That's it! Changes made in `./src` will be reflected in your app. Follow the on-screen instructions to login and create your first admin user. Then check out [Production](#production) once you're ready to build and serve your app, and [Deployment](#deployment) when you're ready to go live.
+### Lag et produksjonsbygg
 
-#### Docker (Optional)
+For å lage et produksjonsbygg som kjører i en container, skal du bruke kommandoen `docker compose -f compose.production.yaml` slik at den bruker riktig Compose-fil. Når du skal bygge for deployment på en server, må du lese dokumentasjonen til hostingplattformen du bruker slik at du sikrer at den leser riktig Compose-fil: i produksjon skal du ikke bruke `compose.yaml`, men `compose.production.yaml`.
 
-If you prefer to use Docker for local development instead of a local MongoDB instance, the provided docker-compose.yml file can be used.
+### Kjør migrasjoner
 
-To do so, follow these steps:
+Når du har gjort endringer i content collections, må du lage en migrasjonsfil slik at applikasjonen vet hvordan den skal gjøre endringer i databasen for å matche dette. Kjør kommandoen `npm run migrate:create` for å lage en migrasjonsfil. Migrasjoner blir kjørt automatisk i produksjon når containeren starter på nytt, hvis den ser at det er behov for dette.
 
-- Modify the `MONGODB_URL` in your `.env` file to `mongodb://127.0.0.1/<dbname>`
-- Modify the `docker-compose.yml` file's `MONGODB_URL` to match the above `<dbname>`
-- Run `docker-compose up` to start the database, optionally pass `-d` to run in the background.
+Les mer i [Payloads dokumentasjon om migrasjoner](https://payloadcms.com/docs/database/migrations), spesielt avsnittet om arbeidsflyten når man jobber mot en Postgres-database, for mer informasjon om hvordan det er lurt å lage og kjøre migrasjoner.
 
-## How it works
+## Forskjeller mellom versjon 1.0.0 og 1.1.0
 
-The Payload config is tailored specifically to the needs of most websites. It is pre-configured in the following ways:
+Dersom du går inn i `package.json` kan du se hvilken versjon av starteren du kjører, forutsatt at du ikke har endret dette feltet selv.
 
-### Collections
-
-See the [Collections](https://payloadcms.com/docs/configuration/collections) docs for details on how to extend this functionality.
-
-- #### Users (Authentication)
-
-  Users are auth-enabled collections that have access to the admin panel.
-
-  For additional help, see the official [Auth Example](https://github.com/payloadcms/payload/tree/3.x/examples/auth) or the [Authentication](https://payloadcms.com/docs/authentication/overview#authentication-overview) docs.
-
-- #### Media
-
-  This is the uploads enabled collection. It features pre-configured sizes, focal point and manual resizing to help you manage your pictures.
-
-### Docker
-
-Alternatively, you can use [Docker](https://www.docker.com) to spin up this template locally. To do so, follow these steps:
-
-1. Follow [steps 1 and 2 from above](#development), the docker-compose file will automatically use the `.env` file in your project root
-1. Next run `docker-compose up`
-1. Follow [steps 4 and 5 from above](#development) to login and create your first admin user
-
-That's it! The Docker instance will help you get up and running quickly while also standardizing the development environment across your teams.
-
-## Questions
-
-If you have any issues or questions, reach out to us on [Discord](https://discord.com/invite/payload) or start a [GitHub discussion](https://github.com/payloadcms/payload/discussions).
+Hvis du kjører en starter som har versjon 1.0.0, og du vil oppgradere til 1.1.0, se på filene `compose.yaml` og `.env.example` for å se hvilke endringer som er gjort. `compose.yaml` er betraktelig mindre i den nye versjonen, mens `.env.example` inneholder en miljøvariabel du bare skal kopiere uten å endre. Utover dette skal prosjektet fungere likt.

@@ -1,36 +1,34 @@
-import { getPayload } from 'payload'
-import config from '@payload-config'
-import { RichText } from '@payloadcms/richtext-lexical/react'
-import Link from 'next/link'
-import { notFound } from 'next/navigation'
-
+import { getPayload } from "payload";
+import config from "@payload-config";
+import { RichText } from "@payloadcms/richtext-lexical/react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import DiceRating from "@/components/DiceRating/DiceRating";
 
 type ReviewPageProps = {
-  params: Promise<{ id: string }>
-}
+  params: Promise<{ id: string }>;
+};
 
 export default async function ReviewPage({ params }: ReviewPageProps) {
-  const { id } = await params
+  const { id } = await params;
 
-if (!/^\d+$/.test(id) || Number(id) < 1) {
-  notFound()
-}
+  if (!/^\d+$/.test(id) || Number(id) < 1) {
+    notFound();
+  }
 
-  const payload = await getPayload({ config })
+  const payload = await getPayload({ config });
 
-  
-const review = await payload
-  .findByID({
-    collection: 'reviews',
-    id: Number(id),
-  })
-  .catch((error) => {
-    if (error?.status === 404) {
-      notFound()
-    }
-    throw error
-  })
-
+  const review = await payload
+    .findByID({
+      collection: "reviews",
+      id: Number(id),
+    })
+    .catch((error) => {
+      if (error?.status === 404) {
+        notFound();
+      }
+      throw error;
+    });
 
   return (
     <main>
@@ -39,30 +37,30 @@ const review = await payload
       <p>Duration: {review.duration} minutes</p>
       <p>Age Rating: {review.ageRating}+</p>
       <p>Main Actors: {review.mainActors}</p>
-      <p>Rating: {review.rating}/6 🎲</p>
+      <p>
+        Rating: <DiceRating rating={review.rating} /> {review.rating}/6
+      </p>
       {review.publishedAt && (
         <p>
-          Published:{' '}
-          {new Date(review.publishedAt).toLocaleDateString('en-GB', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-            timeZone: 'UTC',
+          Published:{" "}
+          {new Date(review.publishedAt).toLocaleDateString("en-GB", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+            timeZone: "UTC",
           })}
         </p>
       )}
 
-      {typeof review.author === 'object' && <p>Reviewed by: {review.author.name}</p>}
+      {typeof review.author === "object" && (
+        <p>Reviewed by: {review.author.name}</p>
+      )}
 
       <article>
         <RichText data={review.content} />
       </article>
 
-
-<Link href="/reviews">
-  ← Back to all reviews
-</Link>
-
+      <Link href="/reviews">← Back to all reviews</Link>
     </main>
-  )
+  );
 }

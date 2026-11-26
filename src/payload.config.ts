@@ -1,21 +1,46 @@
-import { sqliteAdapter } from '@payloadcms/db-sqlite'
-import { lexicalEditor } from '@payloadcms/richtext-lexical'
-import path from 'path'
-import { buildConfig } from 'payload'
-import { fileURLToPath } from 'url'
-import sharp from 'sharp'
+import { postgresAdapter } from "@payloadcms/db-postgres";
+import { lexicalEditor } from "@payloadcms/richtext-lexical";
+import path from "path";
+import { Block, buildConfig, CollectionConfig } from "payload";
+import { fileURLToPath } from "url";
+import sharp from "sharp";
+import { migrations } from "./migrations";
 
-import { Users } from './collections/Users'
-import { Media } from './collections/Media'
-import { Articles } from './collections/Articles'
-import { Reviews } from './collections/Reviews'
-import { FilmNights } from './collections/FilmNights'
-import { Registrations } from './collections/Registrations'
+import { Users } from "./collections/Users";
+import { Media } from "./collections/Media";
+import { Articles } from "./collections/Articles";
+import { Reviews } from "./collections/Reviews";
+import { FilmNights } from "./collections/FilmNights";
+import { Registrations } from "./collections/Registrations";
 
+const filename = fileURLToPath(import.meta.url);
+const dirname = path.dirname(filename);
 
-const filename = fileURLToPath(import.meta.url)
-const dirname = path.dirname(filename)
+/**
+ * Collections
+ * Legg innholdssamlinger inn i dette arrayet for å inkludere dem.
+ */
+const collections: CollectionConfig[] = [
+  Users,
+  Media,
+  Articles,
+  Reviews,
+  FilmNights,
+  Registrations,
+];
 
+/**
+ * Blokker
+ * Legg blokker inn i dette arrayet for å inkludere dem.
+ */
+const blocks: Block[] = [];
+
+/**
+ * Payload-konfigurasjon
+ * Endre her for å legge til plugins, justere på databaseinnstillinger
+ * eller andre ting du trenger. Vær varsom - endringer du gjør her kan
+ * gjøre at prosjektet ditt ikke kjører!
+ */
 export default buildConfig({
   admin: {
     user: Users.slug,
@@ -23,20 +48,22 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Articles, Reviews, FilmNights, Registrations],
+  blocks,
+  collections,
   editor: lexicalEditor(),
-  secret: process.env.PAYLOAD_SECRET || '',
+  secret: process.env.PAYLOAD_SECRET || "",
   typescript: {
-    outputFile: path.resolve(dirname, 'payload-types.ts'),
+    outputFile: path.resolve(dirname, "payload-types.ts"),
   },
 
-  db: sqliteAdapter({
-    client: {
-      url: process.env.DATABASE_URL || '',
+  db: postgresAdapter({
+    pool: {
+      connectionString: process.env.DATABASE_URL || "",
     },
-    push: true,
+    push: false,
+    prodMigrations: migrations,
   }),
 
   sharp,
   plugins: [],
-})
+});
