@@ -2,6 +2,9 @@ import type { CollectionConfig } from 'payload'
 
 export const FilmNights: CollectionConfig = {
   slug: 'film-nights',
+  admin: {
+    useAsTitle: 'title',
+},
   access: {
     read: () => true,
   },

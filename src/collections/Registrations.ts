@@ -3,6 +3,9 @@ import { APIError } from "payload";
 
 export const Registrations: CollectionConfig = {
   slug: "registrations",
+  admin: {
+    useAsTitle: 'name',
+},
 
   indexes: [
     {
