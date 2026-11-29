@@ -12,6 +12,7 @@ import { Articles } from "./collections/Articles";
 import { Reviews } from "./collections/Reviews";
 import { FilmNights } from "./collections/FilmNights";
 import { Registrations } from "./collections/Registrations";
+import { HomePage } from './globals/HomePage'
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -28,6 +29,9 @@ const collections: CollectionConfig[] = [
   FilmNights,
   Registrations,
 ];
+
+
+
 
 /**
  * Blokker
@@ -50,6 +54,7 @@ export default buildConfig({
   },
   blocks,
   collections,
+  globals: [HomePage],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: {

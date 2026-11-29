@@ -1,35 +1,57 @@
-import { getPayload } from "payload";
-import config from "@payload-config";
-import Link from 'next/link'
+import { getPayload } from 'payload'
+import config from '@payload-config'
+import FilmNightBanner from '@/components/HomeBlocks/FilmNightBanner'
+import ReviewsSection from '@/components/HomeBlocks/ReviewsSection'
+import ArticlesSection from '@/components/HomeBlocks/ArticlesSection'
 
 export default async function HomePage() {
-  const payload = await getPayload({ config });
-  const articles = await payload.find({ collection: "articles" });
+    const payload = await getPayload({ config })
 
-  return (
-    <main>
-      <h1>Filmklubben Rulletekst</h1>
-      <p>Discover movies, read reviews, and join our film nights.</p>
+    const homePage = await payload.findGlobal({
+        slug: 'home-page',
+        depth: 2,
+    })
 
-      <h2>Latest Articles</h2>
-      
-{articles.docs.length === 0 ? (
-  <p>No articles available yet.</p>
-) : (
-  articles.docs.map((article) => (
-    <article key={article.id}>
-      
-<h3>
-  <Link href={`/articles/${article.id}`}>
-    {article.title}
-  </Link>
-</h3>
+    return (
+        <main>
+            <h1>Filmklubben Rulletekst</h1>
 
-      <p>{article.subtitle}</p>
-    </article>
-  ))
-)}
+            {homePage.layout?.map((block) => {
+    switch (block.blockType) {
+        case 'filmNightBlock':
+            return typeof block.filmNight === 'object' && block.filmNight ? (
+                <FilmNightBanner
+                    key={block.id}
+                    filmNight={block.filmNight}
+                />
+            ) : null
 
-    </main>
-  );
+        case 'reviewsBlock':
+            return (
+                <ReviewsSection
+                    key={block.id}
+                    heading={block.heading}
+                    reviews={block.reviews.filter(
+                        (review) => typeof review === 'object' && review !== null
+                    )}
+                />
+            )
+
+        case 'articlesBlock':
+            return (
+                <ArticlesSection
+                    key={block.id}
+                    heading={block.heading}
+                    articles={block.articles.filter(
+                        (article) => typeof article === 'object' && article !== null
+                    )}
+                />
+            )
+
+        default:
+            return null
+    }
+})}
+        </main>
+    )
 }
