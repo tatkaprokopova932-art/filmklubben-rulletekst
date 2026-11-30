@@ -3,7 +3,7 @@ import config from "@payload-config";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import DiceRating from "@/components/DiceRating/DiceRating";
+import FilmFactBox from "@/components/FilmFactBox/FilmFactBox";
 
 type ReviewPageProps = {
   params: Promise<{ id: string }>;
@@ -37,14 +37,9 @@ export default async function ReviewPage({ params }: ReviewPageProps) {
       {typeof review.image === "object" && review.image?.url && (
         <img src={review.image.url} alt={review.image.alt} />
       )}
-      
-      <p>Director: {review.director}</p>
-      <p>Duration: {review.duration} minutes</p>
-      <p>Age Rating: {review.ageRating}+</p>
-      <p>Main Actors: {review.mainActors}</p>
-      <p>
-        Rating: <DiceRating rating={review.rating} /> {review.rating}/6
-      </p>
+
+      <FilmFactBox review={review} />
+
       {review.publishedAt && (
         <p>
           Published:{" "}
