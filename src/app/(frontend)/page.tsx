@@ -4,6 +4,8 @@ import FilmNightBanner from '@/components/HomeBlocks/FilmNightBanner'
 import ReviewsSection from '@/components/HomeBlocks/ReviewsSection'
 import ArticlesSection from '@/components/HomeBlocks/ArticlesSection'
 
+export const dynamic = 'force-dynamic'
+
 export default async function HomePage() {
     const payload = await getPayload({ config })
 

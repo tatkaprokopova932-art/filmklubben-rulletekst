@@ -2,6 +2,8 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import ArticlesSection from '@/components/HomeBlocks/ArticlesSection'
 
+export const dynamic = 'force-dynamic'
+
 export default async function ArticlesPage() {
     const payload = await getPayload({ config })
 
