@@ -184,6 +184,7 @@ export interface Article {
   id: number;
   title: string;
   subtitle?: string | null;
+  image?: (number | null) | Media;
   publishedAt?: string | null;
   author?: (number | null) | User;
   content: {
@@ -211,6 +212,7 @@ export interface Article {
 export interface Review {
   id: number;
   filmTitle: string;
+  image?: (number | null) | Media;
   director: string;
   duration: number;
   ageRating: number;
@@ -417,6 +419,7 @@ export interface MediaSelect<T extends boolean = true> {
 export interface ArticlesSelect<T extends boolean = true> {
   title?: T;
   subtitle?: T;
+  image?: T;
   publishedAt?: T;
   author?: T;
   content?: T;
@@ -429,6 +432,7 @@ export interface ArticlesSelect<T extends boolean = true> {
  */
 export interface ReviewsSelect<T extends boolean = true> {
   filmTitle?: T;
+  image?: T;
   director?: T;
   duration?: T;
   ageRating?: T;

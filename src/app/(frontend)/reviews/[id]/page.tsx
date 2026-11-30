@@ -33,6 +33,11 @@ export default async function ReviewPage({ params }: ReviewPageProps) {
   return (
     <main>
       <h1>{review.filmTitle}</h1>
+
+      {typeof review.image === "object" && review.image?.url && (
+        <img src={review.image.url} alt={review.image.alt} />
+      )}
+      
       <p>Director: {review.director}</p>
       <p>Duration: {review.duration} minutes</p>
       <p>Age Rating: {review.ageRating}+</p>

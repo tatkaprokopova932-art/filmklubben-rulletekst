@@ -16,6 +16,13 @@ export default function ArticlesSection({
 
       {articles.map((article) => (
         <article key={article.id}>
+          {typeof article.image === 'object' &&
+    article.image?.url && (
+        <img
+            src={article.image.url}
+            alt={article.image.alt}
+        />
+    )}
           <h3>
             <Link href={`/articles/${article.id}`}>{article.title}</Link>
           </h3>

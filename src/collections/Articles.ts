@@ -23,6 +23,13 @@ access: {
       required: false,
     },
 
+    {
+    name: 'image',
+    type: 'upload',
+    relationTo: 'media',
+    required: false,
+},
+
 {
   name: 'publishedAt',
   type: 'date',
