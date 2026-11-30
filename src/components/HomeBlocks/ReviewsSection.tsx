@@ -17,11 +17,27 @@ export default function ReviewsSection({
 
       {reviews.map((review) => (
         <article key={review.id}>
+          {typeof review.image === "object" && review.image?.url && (
+            <img src={review.image.url} alt={review.image.alt} />
+          )}
           <h3>
             <Link href={`/reviews/${review.id}`}>{review.filmTitle}</Link>
           </h3>
 
-          <DiceRating rating={review.rating} />
+          <p>
+    Rating: <DiceRating rating={review.rating} /> {review.rating}/6
+</p>
+
+{review.publishedAt && (
+    <p>
+        Published: {new Date(review.publishedAt).toLocaleDateString('en-GB', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+            timeZone: 'UTC',
+        })}
+    </p>
+)}
         </article>
       ))}
     </section>

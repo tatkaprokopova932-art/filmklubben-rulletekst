@@ -9,6 +9,7 @@ export default function Header() {
                 <Link href="/">Home</Link>
                 <Link href="/reviews">Reviews</Link>
                 <Link href="/film-nights">Film Nights</Link>
+                <Link href="/articles">Articles</Link>
             </nav>
         </header>
     );

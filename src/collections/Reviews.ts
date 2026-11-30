@@ -1,10 +1,10 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionConfig } from "payload";
 
 export const Reviews: CollectionConfig = {
-  slug: 'reviews',
+  slug: "reviews",
   admin: {
-    useAsTitle: 'filmTitle',
-},
+    useAsTitle: "filmTitle",
+  },
 
   access: {
     read: () => true,
@@ -12,62 +12,69 @@ export const Reviews: CollectionConfig = {
 
   fields: [
     {
-      name: 'filmTitle',
-      type: 'text',
+      name: "filmTitle",
+      type: "text",
       required: true,
     },
 
     {
-      name: 'director',
-      type: 'text',
+      name: "image",
+      type: "upload",
+      relationTo: "media",
+      required: false,
+    },
+
+    {
+      name: "director",
+      type: "text",
       required: true,
     },
 
     {
-      name: 'duration',
-      type: 'number',
+      name: "duration",
+      type: "number",
       required: true,
       min: 1,
     },
 
     {
-      name: 'ageRating',
-      type: 'number',
+      name: "ageRating",
+      type: "number",
       required: true,
       min: 0,
     },
 
     {
-      name: 'mainActors',
-      type: 'textarea',
+      name: "mainActors",
+      type: "textarea",
       required: true,
     },
 
     {
-      name: 'rating',
-      type: 'number',
+      name: "rating",
+      type: "number",
       required: true,
       min: 1,
       max: 6,
     },
 
     {
-      name: 'author',
-      type: 'relationship',
-      relationTo: 'users',
+      name: "author",
+      type: "relationship",
+      relationTo: "users",
       required: true,
     },
 
     {
-      name: 'content',
-      type: 'richText',
+      name: "content",
+      type: "richText",
       required: true,
     },
 
     {
-      name: 'publishedAt',
-      type: 'date',
+      name: "publishedAt",
+      type: "date",
       required: false,
     },
   ],
-}
+};
