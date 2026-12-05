@@ -1,8 +1,23 @@
+/* Footer layout */
 .footer {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.75rem;
-    padding: 2rem 1rem;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-lg) var(--spacing-sm);
+    background-color: var(--color-surface);
+    color: var(--color-muted);
     text-align: center;
+}
+
+/* Film club name */
+.footer p:first-child {
+    color: var(--color-primary);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+/* Copyright text */
+.footer p:last-child {
+    font-size: 0.875rem;
 }

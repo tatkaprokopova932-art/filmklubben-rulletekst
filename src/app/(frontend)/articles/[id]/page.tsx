@@ -3,6 +3,7 @@ import config from "@payload-config";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import "../../ContentDetails.css";
 
 export default async function ArticlePage({
   params,
@@ -30,46 +31,68 @@ export default async function ArticlePage({
   }
 
   return (
-    <article>
-      <h1>{article.title}</h1>
+    <main className="detail-page">
+      <article className="article-detail">
+        <h1>{article.title}</h1>
 
-      {article.publishedAt && (
-        <p>
-          Published:{" "}
-          {new Date(article.publishedAt).toLocaleDateString("en-GB", {
-            day: "numeric",
-            month: "long",
-            year: "numeric",
-            timeZone: "UTC",
-          })}
-        </p>
-      )}
+        <p className="article-subtitle">{article.subtitle}</p>
 
-      <h2>{article.subtitle}</h2>
-
-      {typeof article.image === "object" && article.image?.url && (
-        <img src={article.image.url} alt={article.image.alt} />
-      )}
-
-      {typeof article.author === "object" && article.author !== null && (
-        <>
-          <p>Written by: {article.author.name}</p>
-
-          {typeof article.author.photo === "object" &&
-            article.author.photo !== null &&
-            article.author.photo.url && (
+        <div className="detail-meta">
+          <div className="article-author">
+            {typeof article.author === "object" &&
+            article.author?.photo &&
+            typeof article.author.photo === "object" &&
+            article.author.photo.url ? (
               <img
+                className="author-photo"
                 src={article.author.photo.url}
                 alt={article.author.photo.alt}
-                width={150}
+              />
+            ) : (
+              <img
+                className="author-photo"
+                src="/default-avatar.svg"
+                alt="Default author avatar"
               />
             )}
-        </>
-      )}
 
-      <RichText data={article.content} />
+            <div className="author-info">
+              {typeof article.author === "object" &&
+                article.author !== null && (
+                  <p>Written by: {article.author.name}</p>
+                )}
 
-      <Link href="/articles">← Back to articles</Link>
-    </article>
+              {article.publishedAt && (
+                <p>
+                  Published:{" "}
+                  {new Date(article.publishedAt).toLocaleDateString("en-GB", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                    timeZone: "UTC",
+                  })}
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {typeof article.image === "object" && article.image?.url && (
+          <img
+            className="article-cover"
+            src={article.image.url}
+            alt={article.image.alt}
+          />
+        )}
+
+        <div className="detail-content">
+          <RichText data={article.content} />
+        </div>
+
+        <Link className="back-link" href="/articles">
+          ← Back to articles
+        </Link>
+      </article>
+    </main>
   );
 }

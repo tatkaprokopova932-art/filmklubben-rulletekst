@@ -4,6 +4,7 @@ import { RichText } from "@payloadcms/richtext-lexical/react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import FilmFactBox from "@/components/FilmFactBox/FilmFactBox";
+import "../../ContentDetails.css";
 
 type ReviewPageProps = {
   params: Promise<{ id: string }>;
@@ -31,36 +32,47 @@ export default async function ReviewPage({ params }: ReviewPageProps) {
     });
 
   return (
-    <main>
+    <main className="detail-page review-detail">
       <h1>{review.filmTitle}</h1>
 
-      {typeof review.image === "object" && review.image?.url && (
-        <img src={review.image.url} alt={review.image.alt} />
-      )}
+      <div className="review-layout">
+        {typeof review.image === "object" && review.image?.url && (
+          <img
+            className="review-poster"
+            src={review.image.url}
+            alt={review.image.alt}
+          />
+        )}
 
-      <FilmFactBox review={review} />
+        <FilmFactBox review={review} />
+      </div>
 
-      {review.publishedAt && (
-        <p>
-          Published:{" "}
-          {new Date(review.publishedAt).toLocaleDateString("en-GB", {
-            day: "numeric",
-            month: "long",
-            year: "numeric",
-            timeZone: "UTC",
-          })}
-        </p>
-      )}
+      <div className="detail-meta">
+        {typeof review.author === "object" && review.author && (
+          <p>Reviewed by: {review.author.name}</p>
+        )}
 
-      {typeof review.author === "object" && (
-        <p>Reviewed by: {review.author.name}</p>
-      )}
+        {review.publishedAt && (
+          <p>
+            Published:{" "}
+            {new Date(review.publishedAt).toLocaleDateString("en-GB", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+              timeZone: "UTC",
+            })}
+          </p>
+        )}
+      </div>
 
-      <article>
+      <article className="detail-content">
+        <h2>Film Review</h2>
         <RichText data={review.content} />
       </article>
 
-      <Link href="/reviews">← Back to all reviews</Link>
+      <Link className="back-link" href="/reviews">
+        ← Back to all reviews
+      </Link>
     </main>
   );
 }

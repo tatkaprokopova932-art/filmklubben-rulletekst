@@ -1,6 +1,7 @@
 import { getPayload } from "payload";
 import config from "@payload-config";
 import Link from "next/link";
+import "@/components/HomeBlocks/ContentCards.css";
 
 export const dynamic = "force-dynamic";
 
@@ -13,46 +14,50 @@ export default async function FilmNightsPage() {
   });
 
   return (
-    <main>
+    <main className="film-nights-page">
       <h1>Upcoming Film Nights</h1>
-      <p>Discover our upcoming movie screenings.</p>
+      <p className="film-nights-description">
+        Discover our upcoming movie screenings.
+      </p>
 
-      {filmNights.docs.map((filmNight) => (
-        <article key={filmNight.id}>
-          {filmNight.image &&
-            typeof filmNight.image !== "number" &&
-            filmNight.image.url && (
-              <img
-                src={filmNight.image.url}
-                alt={filmNight.image.alt || filmNight.title}
-                width={300}
-              />
-            )}
+      <div className="film-nights-grid">
+        {filmNights.docs.map((filmNight) => (
+          <article key={filmNight.id} className="content-card">
+            {filmNight.image &&
+              typeof filmNight.image !== "number" &&
+              filmNight.image.url && (
+                <img
+                  src={filmNight.image.url}
+                  alt={filmNight.image.alt || filmNight.title}
+                />
+              )}
 
-          <h2>{filmNight.title}</h2>
+            <div className="card-content">
+              <h2>{filmNight.title}</h2>
 
-          <p>
-            {new Date(filmNight.eventDate).toLocaleTimeString("en-GB", {
-              timeZone: "Europe/Oslo",
-              hour: "2-digit",
-              minute: "2-digit",
-            })}
-          </p>
+              <p className="event-date">
+                {new Date(filmNight.eventDate).toLocaleString("en-GB", {
+                  timeZone: "Europe/Oslo",
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                  hour: "2-digit",
+                  minute: "2-digit",
+                })}
+              </p>
 
-          <p>{filmNight.location}</p>
+              <p>{filmNight.location}</p>
 
-          <Link href={`/film-nights/${filmNight.id}`}>View Details</Link>
-
-          <p>
-            {new Date(filmNight.eventDate).toLocaleDateString("en-GB", {
-              timeZone: "Europe/Oslo",
-              day: "numeric",
-              month: "long",
-              year: "numeric",
-            })}
-          </p>
-        </article>
-      ))}
+              <Link
+                className="event-button"
+                href={`/film-nights/${filmNight.id}`}
+              >
+                View Details
+              </Link>
+            </div>
+          </article>
+        ))}
+      </div>
     </main>
   );
 }

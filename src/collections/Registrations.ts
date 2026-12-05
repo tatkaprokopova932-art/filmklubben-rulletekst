@@ -4,21 +4,28 @@ import { APIError } from "payload";
 export const Registrations: CollectionConfig = {
   slug: "registrations",
   admin: {
-    useAsTitle: 'name',
-},
+    useAsTitle: "name",
+  },
+
+  access: {
+    create: () => true,
+    read: ({ req }) => Boolean(req.user),
+    update: ({ req }) => Boolean(req.user),
+    delete: ({ req }) => Boolean(req.user),
+  },
 
   indexes: [
     {
-        fields: ['email', 'filmNight'],
-        unique: true,
+      fields: ["email", "filmNight"],
+      unique: true,
     },
-],
+  ],
 
   hooks: {
     beforeChange: [
       async ({ data, req, operation }) => {
         if (operation !== "create") return data;
-        data.email = data.email.trim().toLowerCase()
+        data.email = data.email.trim().toLowerCase();
 
         const existing = await req.payload.find({
           collection: "registrations",
