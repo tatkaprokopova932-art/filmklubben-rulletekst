@@ -1,6 +1,7 @@
 import type { FilmNight } from "@/payload-types";
 import Link from "next/link";
 import { RichText } from "@payloadcms/richtext-lexical/react";
+import "./FilmNightBanner.css";
 
 type FilmNightBannerProps = {
   filmNight: FilmNight;
@@ -8,16 +9,45 @@ type FilmNightBannerProps = {
 
 export default function FilmNightBanner({ filmNight }: FilmNightBannerProps) {
   return (
-    <section>
-      <h2>{filmNight.title}</h2>
-
+    <section className="film-night-banner">
       {typeof filmNight.image === "object" && filmNight.image?.url && (
-        <img src={filmNight.image.url} alt={filmNight.image.alt} />
+        <img
+          className="banner-image"
+          src={filmNight.image.url}
+          alt={filmNight.image.alt}
+        />
       )}
 
-      {filmNight.description && <RichText data={filmNight.description} />}
+      <div className="banner-content">
+        <p className="banner-label">Upcoming Film Night</p>
 
-      <Link href={`/film-nights/${filmNight.id}`}>Register now</Link>
+        <h2>{filmNight.title}</h2>
+
+        <div className="banner-details">
+          <p>
+            {new Date(filmNight.eventDate).toLocaleString("en-GB", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+              hour: "2-digit",
+              minute: "2-digit",
+              timeZone: "Europe/Oslo",
+            })}
+          </p>
+
+          {filmNight.location && <p>{filmNight.location}</p>}
+        </div>
+
+        {filmNight.description && (
+          <div className="banner-description">
+            <RichText data={filmNight.description} />
+          </div>
+        )}
+
+        <Link className="banner-button" href={`/film-nights/${filmNight.id}`}>
+          Register now
+        </Link>
+      </div>
     </section>
   );
 }

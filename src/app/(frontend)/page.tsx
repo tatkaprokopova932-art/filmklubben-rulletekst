@@ -16,7 +16,7 @@ export default async function HomePage() {
 
     return (
         <main>
-            <h1>Filmklubben Rulletekst</h1>
+            <h1 className="visually-hidden">Filmklubben Rulletekst</h1>
 
             {homePage.layout?.map((block) => {
     switch (block.blockType) {

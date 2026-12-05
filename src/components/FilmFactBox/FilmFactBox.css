@@ -1,8 +1,44 @@
+/* Film information box */
 .film-fact-box {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    padding: 1.5rem;
-    border: 1px solid lightgray;
-    border-radius: 12px;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.film-fact-box h2 {
+    color: var(--color-primary);
+    font-size: 1.5rem;
+}
+
+.film-fact-box p {
+    line-height: 1.6;
+    justify-content: space-between;
+}
+
+.film-fact-box p:last-child {
+    color: var(--color-primary);
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+/* Compact mobile film facts */
+@media (max-width: 768px) {
+  .film-fact-box {
+    gap: 8px;
+    justify-content: flex-start;
+    padding: 16px;
+  }
+
+  .film-fact-box p {
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .film-fact-box h2 {
+    margin-bottom: 8px;
+  }
 }

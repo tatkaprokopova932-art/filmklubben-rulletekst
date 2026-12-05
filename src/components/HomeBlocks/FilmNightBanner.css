@@ -1,0 +1,157 @@
+/* Hero banner container */
+.film-night-banner {
+  position: relative;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  isolation: isolate;
+  margin-top: 0;
+}
+
+/* Full-size cinematic background image */
+.banner-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: inherit;
+  filter: brightness(0.85);
+}
+
+/* Dark gradient overlay for text readability */
+.film-night-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(16, 16, 20, 0.98),
+    rgba(16, 16, 20, 0.65),
+    transparent
+  );
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* Hero text content */
+.banner-content {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  padding: var(--spacing-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+/* Hero label and heading */
+.banner-label {
+  color: var(--color-primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.banner-content h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+/* Registration button */
+.banner-button {
+  display: inline-block;
+  align-self: flex-start;
+  background-color: #c92f40;
+  color: #ffffff;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  transition: background-color 0.2s ease;
+  margin-top: var(--spacing-sm);
+}
+
+.banner-button:hover {
+  background-color: #ad2635;
+  color: #ffffff;
+}
+
+/* Mobile hero layout */
+@media (max-width: 768px) {
+  .film-night-banner {
+    min-height: 320px;
+    align-items: flex-end;
+  }
+
+  .banner-content {
+    padding: var(--spacing-sm);
+    max-width: 100%;
+    gap: 8px;
+  }
+
+  .film-night-banner::after {
+    background: linear-gradient(
+      to top,
+      rgba(16, 16, 20, 0.95),
+      rgba(16, 16, 20, 0.55),
+      rgba(16, 16, 20, 0.05)
+    );
+  }
+
+  /* Hide long paragraphs on mobile */
+  .banner-description p {
+    display: none;
+  }
+
+  .banner-description p:has(strong) {
+    display: block;
+  }
+
+  .banner-content h2 {
+    font-size: 2rem;
+    margin-bottom: 8px;
+  }
+
+  .banner-details {
+    font-size: 0.875rem;
+  }
+
+  .banner-image {
+    object-position: right center;
+    filter: brightness(0.65);
+  }
+
+  .banner-button {
+    margin-top: 8px;
+  }
+
+  .banner-label {
+    color: #ffffff;
+    letter-spacing: 1px;
+    text-shadow: 0 1px 4px #000000;
+  }
+
+  .banner-content h2 {
+    margin-bottom: 8px;
+  }
+}
+
+/* Event date and location */
+.banner-details {
+  color: var(--color-text);
+  font-weight: 600;
+  border-left: 3px solid var(--color-primary);
+  padding-left: var(--spacing-sm);
+}
+
+/* Highlight important information */
+.banner-content strong {
+  color: var(--color-primary);
+  font-size: 1.125rem;
+}

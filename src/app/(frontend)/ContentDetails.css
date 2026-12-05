@@ -1,0 +1,285 @@
+/* Shared detail page layout */
+.detail-page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.detail-page h1 {
+  font-size: 2rem;
+  line-height: 1.3;
+}
+
+/* Review poster and film facts */
+.review-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--spacing-lg);
+  align-items: stretch;
+}
+
+.review-poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+/* Author and publication date */
+.detail-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-xs);
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Rich text content */
+.detail-content {
+  line-height: 1.6;
+}
+
+.detail-content p,
+.detail-content h2,
+.detail-content h3,
+.detail-content img {
+  margin-bottom: 16px;
+}
+
+.detail-content img {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  border-radius: var(--radius-md);
+  filter: brightness(0.45);
+}
+
+/* Back navigation */
+.back-link {
+  display: inline-block;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* Mobile detail pages */
+@media (max-width: 768px) {
+  .detail-page h1 {
+    font-size: 1.5rem;
+    text-align: center;
+  }
+
+  .review-layout {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+
+  .review-poster {
+    max-width: 220px;
+    margin: 0 auto;
+  }
+
+  .detail-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 8px;
+  }
+}
+
+/* Article details */
+.article-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.article-subtitle {
+  color: var(--color-muted);
+  font-size: 1.125rem;
+}
+
+.article-author {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.author-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  line-height: 1.4;
+}
+
+.author-info p {
+  margin: 0;
+}
+
+.author-photo {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.article-cover {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+/* Mobile article details */
+@media (max-width: 768px) {
+  .article-subtitle {
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .author-photo {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Compact mobile article layout */
+@media (max-width: 768px) {
+  .article-detail {
+    gap: 16px;
+  }
+
+  .article-detail .detail-meta {
+    gap: 6px;
+    padding-bottom: 12px;
+  }
+
+  .article-detail .detail-content {
+    line-height: 1.6;
+  }
+}
+
+/* Film night details */
+.film-night-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.event-info {
+  border-left: 3px solid #e04455;
+  padding-left: 16px;
+  font-weight: 600;
+  line-height: 1.8;
+}
+
+/* Mobile film night details */
+@media (max-width: 768px) {
+  .film-night-detail {
+    gap: 16px;
+  }
+}
+
+/* Registration form */
+.registration-section {
+  background-color: #1b1b23;
+  padding: 24px;
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-sm);
+}
+
+.registration-section h2 {
+  font-size: 1.375rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.registration-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.registration-form label {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.registration-form input {
+  width: 100%;
+  padding: 12px 16px;
+  background-color: #111115;
+  color: #ffffff;
+  border: 1px solid #34343e;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.registration-form input:focus {
+  outline: 2px solid #e04455;
+}
+
+.registration-form button {
+  margin-top: 24px;
+  padding: 14px;
+  background-color: #c92f40;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.registration-form button:hover {
+  background-color: #ad2635;
+}
+
+.registration-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.success-message {
+  color: #4ade80;
+}
+
+.error-message {
+  color: #f87171;
+}
+
+@media (max-width: 768px) {
+  .registration-section {
+    padding: 16px;
+  }
+}
+
+.film-night-detail .detail-content {
+  color: #b8b8c2;
+  line-height: 1.7;
+}
+
+.film-night-detail .detail-content strong {
+  color: #f5f5f5;
+}
+
+.film-nights-description {
+  text-align: left;
+  color: #b8b8c2;
+}
+
+/* Review back navigation spacing */
+.review-detail .detail-content p:last-child {
+  margin-bottom: 0;
+}
+
+.page-content > main.review-detail > .back-link {
+  margin-block-start: 24px;
+}

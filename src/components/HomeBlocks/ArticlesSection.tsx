@@ -1,5 +1,6 @@
 import type { Article } from "@/payload-types";
 import Link from "next/link";
+import "./ContentCards.css";
 
 type ArticlesSectionProps = {
   heading: string;
@@ -11,25 +12,30 @@ export default function ArticlesSection({
   articles,
 }: ArticlesSectionProps) {
   return (
-    <section>
+    <section className="content-section">
       <h2>{heading}</h2>
 
-      {articles.map((article) => (
-        <article key={article.id}>
-          {typeof article.image === 'object' &&
-    article.image?.url && (
-        <img
-            src={article.image.url}
-            alt={article.image.alt}
-        />
-    )}
-          <h3>
-            <Link href={`/articles/${article.id}`}>{article.title}</Link>
-          </h3>
+      <div className="articles-grid">
+        {articles.map((article) => (
+          <article key={article.id} className="content-card">
+            {typeof article.image === "object" && article.image?.url && (
+              <img src={article.image.url} alt={article.image.alt} />
+            )}
 
-          <p>{article.subtitle}</p>
-        </article>
-      ))}
+            <div className="card-content">
+              <h3>
+                <Link href={`/articles/${article.id}`}>{article.title}</Link>
+              </h3>
+
+              <p>{article.subtitle}</p>
+
+              <Link className="card-link" href={`/articles/${article.id}`}>
+                Read article →
+              </Link>
+            </div>
+          </article>
+        ))}
+      </div>
     </section>
   );
 }
