@@ -8,6 +8,10 @@
   font-size: 1.75rem;
 }
 
+.page-content > main > .content-section {
+  margin-block-start: var(--spacing-xl);
+}
+
 /* Article and review grids */
 .articles-grid,
 .reviews-grid {
@@ -83,40 +87,17 @@
   text-decoration: underline;
 }
 
-/* Tablet layout */
-@media (max-width: 1024px) {
-  .reviews-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* Mobile layout */
-@media (max-width: 768px) {
-  .articles-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .reviews-grid {
-    gap: var(--spacing-sm);
-  }
-
-  .content-section {
-    margin-top: var(--spacing-xl);
-  }
-
-  .content-section h2 {
-    font-size: 1.375rem;
-    margin-bottom: var(--spacing-xs);
-  }
-
-  .card-content h3 {
-    font-size: 1rem;
-  }
-}
-
 /* Film nights page */
 .film-nights-page {
   text-align: left;
+}
+
+.film-nights-page > h1 + p {
+  margin-top: 8px;
+}
+
+.film-nights-page > .film-nights-grid {
+  margin-top: 24px;
 }
 
 .film-nights-grid {
@@ -156,8 +137,34 @@
   color: #ffffff;
 }
 
-/* Mobile film nights layout */
+/* Tablet layout */
+@media (max-width: 1024px) {
+  .reviews-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Mobile layout */
 @media (max-width: 768px) {
+
+  .reviews-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-sm);
+  }
+
+  .reviews-grid img {
+    max-height: 320px;
+  }
+
+  .content-section h2 {
+    font-size: 1.375rem;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .card-content h3 {
+    font-size: 1rem;
+  }
+
   .film-nights-grid {
     grid-template-columns: 1fr;
     gap: var(--spacing-md);
@@ -179,16 +186,11 @@
     margin-top: 0;
     margin-bottom: 16px;
   }
-}
 
-.film-nights-page > h1 + p {
-  margin-top: 8px;
+  /* Small mobile layout */
+@media (max-width: 480px) {
+  .articles-grid {
+    grid-template-columns: 1fr;
+  }
 }
-
-.film-nights-page > .film-nights-grid {
-  margin-top: 24px;
-}
-
-.page-content > main > .content-section {
-  margin-block-start: var(--spacing-xl);
 }

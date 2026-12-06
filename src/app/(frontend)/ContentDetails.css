@@ -1,3 +1,4 @@
+
 /* Shared detail page layout */
 .detail-page {
   max-width: 900px;
@@ -67,31 +68,6 @@
   text-decoration: underline;
 }
 
-/* Mobile detail pages */
-@media (max-width: 768px) {
-  .detail-page h1 {
-    font-size: 1.5rem;
-    text-align: center;
-  }
-
-  .review-layout {
-    grid-template-columns: 1fr;
-    gap: var(--spacing-md);
-  }
-
-  .review-poster {
-    max-width: 220px;
-    margin: 0 auto;
-  }
-
-  .detail-meta {
-    flex-direction: column;
-    align-items: flex-start;
-    text-align: left;
-    gap: 8px;
-  }
-}
-
 /* Article details */
 .article-detail {
   display: flex;
@@ -137,35 +113,6 @@
   border-radius: var(--radius-md);
 }
 
-/* Mobile article details */
-@media (max-width: 768px) {
-  .article-subtitle {
-    font-size: 1rem;
-    text-align: center;
-  }
-
-  .author-photo {
-    width: 40px;
-    height: 40px;
-  }
-}
-
-/* Compact mobile article layout */
-@media (max-width: 768px) {
-  .article-detail {
-    gap: 16px;
-  }
-
-  .article-detail .detail-meta {
-    gap: 6px;
-    padding-bottom: 12px;
-  }
-
-  .article-detail .detail-content {
-    line-height: 1.6;
-  }
-}
-
 /* Film night details */
 .film-night-detail {
   display: flex;
@@ -180,11 +127,18 @@
   line-height: 1.8;
 }
 
-/* Mobile film night details */
-@media (max-width: 768px) {
-  .film-night-detail {
-    gap: 16px;
-  }
+.film-night-detail .detail-content {
+  color: #b8b8c2;
+  line-height: 1.7;
+}
+
+.film-night-detail .detail-content strong {
+  color: #f5f5f5;
+}
+
+.film-nights-description {
+  text-align: left;
+  color: #b8b8c2;
 }
 
 /* Registration form */
@@ -255,26 +209,6 @@
   color: #f87171;
 }
 
-@media (max-width: 768px) {
-  .registration-section {
-    padding: 16px;
-  }
-}
-
-.film-night-detail .detail-content {
-  color: #b8b8c2;
-  line-height: 1.7;
-}
-
-.film-night-detail .detail-content strong {
-  color: #f5f5f5;
-}
-
-.film-nights-description {
-  text-align: left;
-  color: #b8b8c2;
-}
-
 /* Review back navigation spacing */
 .review-detail .detail-content p:last-child {
   margin-bottom: 0;
@@ -282,4 +216,61 @@
 
 .page-content > main.review-detail > .back-link {
   margin-block-start: 24px;
+}
+
+
+
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .detail-page h1 {
+    font-size: 1.5rem;
+    text-align: center;
+  }
+
+  .review-layout {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+
+  .review-poster {
+    max-width: 220px;
+    margin: 0 auto;
+  }
+
+  .detail-meta {
+    text-align: left;
+    gap: 8px;
+  }
+
+  .article-subtitle {
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .author-photo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .article-detail {
+    gap: 16px;
+  }
+
+  .article-detail .detail-meta {
+    gap: 6px;
+    padding-bottom: 12px;
+  }
+
+  .article-detail .detail-content {
+    line-height: 1.6;
+  }
+
+  .film-night-detail {
+    gap: 16px;
+  }
+
+  .registration-section {
+    padding: 16px;
+  }
 }
