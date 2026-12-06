@@ -1,43 +1,223 @@
-# Payload CMS + Docker starterprosjekt (versjon 1.1.0)
+# Filmklubben Rulletekst
 
-Dette repositoryet inneholder en tilpasset variant av Payload sin starter-template, der vi bruker Docker til å lage en PostgreSQL-database i en container. Dette gjør at det er raskt og enkelt å komme i gang med prosjektet. I tillegg kan Docker brukes til å lage produksjonsklare containere, slik at når du skal ut i produksjon med det du har laget, er det enkelt å komme i gang.
+## About the project
 
-Du må ha Docker Desktop, eventuelt Docker Engine om du kjører Linux, installert på din maskin for å bygge og kjøre dette prosjektet. Du må fylle ut alle miljøvariablene nevnt i `.env.example` for at dette skal fungere; for kjøring lokalt på din egen maskin kan du lage en fil kalt `.env`, mens for produksjonssetting bør du bruke hostingplattformens foretrukne måte å legge inn miljøvariabler. 
+Filmklubben Rulletekst is a responsive website for a film club, developed as an exam project at Gokstad Akademiet.
 
+The website allows visitors to discover upcoming film nights, read film reviews and articles, and register for film events.
 
-## Instruksjoner
+Payload CMS allows administrators to manage website content without changing the source code.
 
-### Starte et prosjekt basert på denne starteren
+## Features
 
-**Du skal ikke bruke `git clone` for å laste ned denne starteren!** For å ta utgangspunkt i dette prosjektet når du lager et nytt Payload CMS-prosjekt, gjør følgende:
+### Frontend
 
-+ Åpne terminalen din og lag deg en mappe der du ønsker at prosjektet skal ligge. F.eks: `mkdir mitt-payload-prosjekt`
-+ Naviger deg inn i mappen. F.eks: `cd mitt-payload-prosjekt`
-+ Kjør følgende kommando for å kopiere filene fra starteren inn i ditt eget prosjekt: `npx degit gloer/new-payload-starter`
-+ Sjekk at filene nå ligger i mappen du laget. F.eks: `ls -la`
-+ Herfra kan du starte et git-repository med `git init` og sjekke det inn på GitHub på vanlig måte.
+- Responsive dark cinematic design.
+- Dynamic homepage with configurable content blocks.
+- Upcoming film night banner.
+- Article overview and individual article pages.
+- Film review overview and individual review pages.
+- Film information and dice ratings from 1 to 6.
+- Author information, profile pictures and publication dates.
+- Film night registration form with name, email and age.
+- Registration confirmation and duplicate registration prevention.
+- Pagination for articles and reviews.
+- Shared header, navigation and footer.
 
-### Jobbe med prosjektet lokalt
+### Content management
 
-Når du skal jobbe med prosjektet på din egen maskin, skal du bruke Docker til å starte databasecontaineren, og Node.js + npm til å starte Payload CMS-applikasjonen.
+The Payload CMS administration panel includes the following collections:
 
-+ Før du begynner må du ha laget en `.env`-fil og installert avhengigheter med `npm install`.
-+ Naviger deg til prosjektmappa i terminalen din.
-+ Kjør kommandoen `docker compose up -d` for å starte databasecontaineren. Denne lages automatisk hvis den ikke finnes fra før. For å stoppe databasecontaineren, kjør `docker compose down`.
-+ Når databasecontaineren har startet, kan du kjøre `npm run dev` for å starte Payload CMS sin utviklingsserver. Når denne kjører, kan du starte å jobbe med koding og utvikling som du vanligvis gjør i et Next.js-prosjekt.
+- Users
+- Media
+- Articles
+- Reviews
+- Film Nights
+- Registrations
 
-### Lag et produksjonsbygg
+The Home Page global allows administrators to add, remove, configure and reorder homepage content blocks.
 
-For å lage et produksjonsbygg som kjører i en container, skal du bruke kommandoen `docker compose -f compose.production.yaml` slik at den bruker riktig Compose-fil. Når du skal bygge for deployment på en server, må du lese dokumentasjonen til hostingplattformen du bruker slik at du sikrer at den leser riktig Compose-fil: i produksjon skal du ikke bruke `compose.yaml`, men `compose.production.yaml`.
+## Technologies
 
-### Kjør migrasjoner
+- Next.js 16.4.6
+- React 19.3.1
+- TypeScript 7.0.2
+- Payload CMS 3.92.0
+- PostgreSQL 18
+- Docker
+- CSS
+- Git and GitHub
 
-Når du har gjort endringer i content collections, må du lage en migrasjonsfil slik at applikasjonen vet hvordan den skal gjøre endringer i databasen for å matche dette. Kjør kommandoen `npm run migrate:create` for å lage en migrasjonsfil. Migrasjoner blir kjørt automatisk i produksjon når containeren starter på nytt, hvis den ser at det er behov for dette.
+## Getting started
 
-Les mer i [Payloads dokumentasjon om migrasjoner](https://payloadcms.com/docs/database/migrations), spesielt avsnittet om arbeidsflyten når man jobber mot en Postgres-database, for mer informasjon om hvordan det er lurt å lage og kjøre migrasjoner.
+### 1. Requirements
 
-## Forskjeller mellom versjon 1.0.0 og 1.1.0
+Make sure the following software is installed:
 
-Dersom du går inn i `package.json` kan du se hvilken versjon av starteren du kjører, forutsatt at du ikke har endret dette feltet selv.
+- Node.js 24.22.1 or newer
+- npm
+- Docker Desktop, or Docker Engine with Docker Compose on Linux
 
-Hvis du kjører en starter som har versjon 1.0.0, og du vil oppgradere til 1.1.0, se på filene `compose.yaml` og `.env.example` for å se hvilke endringer som er gjort. `compose.yaml` er betraktelig mindre i den nye versjonen, mens `.env.example` inneholder en miljøvariabel du bare skal kopiere uten å endre. Utover dette skal prosjektet fungere likt.
+Make sure Docker is running before starting the project.
+
+### 2. Open the project
+
+Extract the submitted ZIP archive and open the project folder in a terminal or Visual Studio Code.
+
+### 3. Configure environment variables
+
+Create a `.env` file by copying `.env.example`:
+
+```bash
+cp .env.example .env
+```
+
+Fill in the environment variables in the `.env` file.
+
+Example configuration for local development:
+
+```env
+PAYLOAD_SECRET=replace-with-a-long-random-secret
+POSTGRES_USER=filmklubben
+POSTGRES_PASSWORD=replace-with-your-password
+POSTGRES_DB=filmklubben_exam
+
+DATABASE_URL=postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@localhost:5432/${POSTGRES_DB}
+```
+
+Replace the example secret and password with your own values. Use a URL-safe password for this connection string.
+
+Do not change the DATABASE_URL structure for local development.
+
+The `.env` file contains sensitive information and should not be committed to GitHub.
+
+### 4. Install dependencies
+
+```bash
+npm ci
+```
+
+### 5. Start PostgreSQL
+
+```bash
+docker compose up -d
+```
+
+This starts the PostgreSQL database container.
+
+Check that the container is running:
+
+```bash
+docker compose ps
+```
+
+Wait until PostgreSQL is ready before continuing.
+
+### 6. Run database migrations
+
+```bash
+npm run migrate
+```
+
+This creates the required database structure using the existing migration files.
+
+### 7. Start the development server
+
+```bash
+npm run dev
+```
+
+Open the following addresses in your browser:
+
+- Website: http://localhost:3000
+- Admin panel: http://localhost:3000/admin
+
+If port 3000 is already in use, check the terminal for the correct address.
+
+## First-time CMS setup
+
+The project is submitted without the development database and uploaded media files.
+
+When starting with a new database:
+
+1. Open the Payload CMS admin panel.
+2. Create the first administrator account.
+3. Create users and upload images to the Media collection.
+4. Create articles, reviews and film nights.
+5. Open the Home Page global.
+6. Add and configure the desired homepage blocks.
+7. Save the changes.
+
+The frontend displays content dynamically from Payload CMS.
+
+## Production build
+
+To check and build the application for production, run:
+
+```bash
+npx tsc --noEmit
+npm run build
+```
+
+Start the production server:
+
+```bash
+npm run start
+```
+
+The PostgreSQL container must remain running.
+
+## Stop the application
+
+Stop the Next.js server by pressing `Ctrl + C` in the terminal.
+
+To stop the database container:
+
+```bash
+docker compose down
+```
+
+The database data is preserved in the Docker volume.
+
+## Testing
+
+The following functionality was tested during development:
+
+- Desktop and mobile layouts.
+- Navigation between pages.
+- Article and review detail pages.
+- Film night detail pages.
+- Successful event registration.
+- Duplicate registration prevention for the same event.
+- Registration with the same email address for different events.
+- Homepage content management through Payload CMS.
+- TypeScript validation.
+- Production build.
+
+## Project structure
+
+```text
+src/
+  app/
+    (frontend)/
+    (payload)/
+  collections/
+  components/
+  migrations/
+  payload.config.ts
+
+public/
+compose.yaml
+.env.example
+package.json
+README.md
+```
+
+## Credits
+
+The project is based on the Payload CMS + Docker starter project, version 1.1.0, provided for the course.
+
+Starter repository:
+https://github.com/gloer/new-payload-starter
+
+Developed by Tetiana Prokopova as an exam project at Gokstad Akademiet.
