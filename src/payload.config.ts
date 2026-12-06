@@ -12,7 +12,7 @@ import { Articles } from "./collections/Articles";
 import { Reviews } from "./collections/Reviews";
 import { FilmNights } from "./collections/FilmNights";
 import { Registrations } from "./collections/Registrations";
-import { HomePage } from './globals/HomePage'
+import { HomePage } from "./globals/HomePage";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -29,9 +29,6 @@ const collections: CollectionConfig[] = [
   FilmNights,
   Registrations,
 ];
-
-
-
 
 /**
  * Blokker
@@ -52,6 +49,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
+
   blocks,
   collections,
   globals: [HomePage],
